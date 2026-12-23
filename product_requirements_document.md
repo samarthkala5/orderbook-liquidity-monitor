@@ -32,9 +32,9 @@ When you place a large market order, the price you actually get depends on how m
 | Metric | Why it matters | v1 result | Target |
 |---|---|---|---|
 | Metric correctness vs hand-computed values | Users must be able to trust the numbers | Verified in tests | 100% of test cases |
-| Data freshness (poll interval) | Stale liquidity data is misleading | 10 s | <= 10 s |
-| Poll success rate (6 books per cycle) | Shows reliability against exchange failures | 99.8% | >= 99.5% |
-| Snapshots stored | Proves history is being captured | 1000+ | 1,000+ |
+| Data freshness (poll interval) | Stale liquidity data is misleading | 10 s configured, about 12 s median cycle | <= 10 s |
+| Poll success rate (6 books per cycle) | Shows reliability against exchange failures | Not yet measured over a long window (`scripts/poll_success.py`) | >= 99.5% |
+| Snapshots stored | Proves history is being captured | 1,074 after a 37 minute run; history resets when the free instance sleeps | 1,000+ |
 | API error behavior | Upstream failure must not look like our bug | Clean 502 mapping | 100% of upstream failures |
 
 ## 5. User journey
@@ -45,7 +45,7 @@ When you place a large market order, the price you actually get depends on how m
 4. They look at history to check whether the difference is persistent or a spike.
 5. Optional: they use the REST API to pull the same data into their own tools.
 
-**Where users get stuck:** Initially, users were confused by nominal price differences between USDT (Binance) and USD (Coinbase) pairs. I added clear tooltips explaining that spread and slippage are calculated in basis points (bps) to mathematically normalize the comparison.
+**Where users can get stuck:** nominal prices differ between USDT (Binance) and USD (Coinbase) pairs. Spread and slippage are shown in basis points (bps) so the two can be compared.
 
 ## 6. Metrics definitions
 
@@ -68,7 +68,7 @@ When you place a large market order, the price you actually get depends on how m
 | P0 | 5 REST endpoints (live, history, cross-exchange comparison) | Shipped |
 | P0 | Live dashboard (Chart.js) | Shipped |
 | P0 | Timeouts, exponential-backoff retries, clean 502 on upstream failure | Shipped |
-| P1 | Add net fee-adjusted arbitrage calculation (Binance 0.10% vs Coinbase 0.60%) | Shipped |
+| P1 | Add net fee-adjusted arbitrage calculation (Binance 0.10% vs Coinbase 0.60%) | Planned |
 | P1 | Add WebSocket support for real-time tick data instead of 10s REST polling | Planned |
 | P2 | Implement SQLite data retention cron job (prune snapshots older than 7 days) | Backlog |
 

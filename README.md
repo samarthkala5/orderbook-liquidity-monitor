@@ -166,7 +166,7 @@ Measured 2026-12-23.
 | Browser parity tests | 4 passed | `make e2e` |
 | Time added by the BFF | about 0.5 ms median (1.23 to 1.71 ms on `/health`), loopback, Apple M1, 500 requests | see the [report](docs/migration/REPORT.md) |
 
-These are a short window and one machine. The PRD states a 99.8% poll success rate from an earlier run. No log of that run is in the repo, so it is not confirmed here [VERIFY].
+These are a short window and one machine. A poll success rate over a long window has not been measured. To measure one, leave the service running and then run `scripts/poll_success.py`.
 
 ---
 
