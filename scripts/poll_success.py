@@ -4,18 +4,19 @@
 
 Read-only: six GET /history requests.
 
-The API's background collector fetches the six books one after another in a fixed
-order and stores a row only when a fetch works. Rows get increasing ids, so a
-step that is skipped in that order is a failed poll. Limits of this method:
-  * It works for the collector inside the API, not for `python -m app.collector`,
-    which fetches all six at once.
-  * Six or more failures in a row are counted as six fewer. The largest gap is
-    printed so that this can be noticed.
+The collector polls all six books in one cycle, stamps them with the same time,
+and stores a row only when a fetch works. A cycle with fewer than six rows had
+failed polls. Limits of this method:
+  * A cycle where all six fail leaves no row. The largest gap is printed so that
+    this can be noticed.
+  * The oldest and newest cycles are left out, because six separate requests can
+    cut them in half.
   * It only sees the rows the server still has (at most 24 h, and nothing from
     before the last restart on a host without a disk).
 """
 import statistics
 import sys
+from collections import Counter
 from datetime import datetime
 
 import httpx
@@ -28,24 +29,21 @@ ORDER = [(exchange, symbol) for symbol in SYMBOLS for exchange in EXCHANGES]
 
 def summarize(rows: list[dict]) -> dict:
     """`rows` are /history rows of all six series, in any order."""
-    if not rows:
+    cycles = Counter(datetime.fromisoformat(row["ts_utc"]) for row in rows)
+    times = sorted(cycles)[1:-1]
+    if not times:
         return {"stored": 0, "missed": 0, "success_rate": None}
-    rows = sorted(rows, key=lambda row: row["id"])
-    position = [ORDER.index((row["exchange"], row["symbol"])) for row in rows]
-    missed = sum((after - before - 1) % len(ORDER) for before, after in zip(position, position[1:]))
-    times = [datetime.fromisoformat(row["ts_utc"]) for row in rows]
-    first_series = [t for t, row in zip(times, rows) if (row["exchange"], row["symbol"]) == ORDER[0]]
-    periods = [(b - a).total_seconds() for a, b in zip(first_series, first_series[1:])]
+    stored = sum(cycles[t] for t in times)
+    missed = len(times) * len(ORDER) - stored
+    gaps = [(b - a).total_seconds() for a, b in zip(times, times[1:])]
     return {
-        "stored": len(rows),
+        "stored": stored,
         "missed": missed,
-        "success_rate": len(rows) / (len(rows) + missed),
-        "first": rows[0]["ts_utc"],
-        "last": rows[-1]["ts_utc"],
-        "median_cycle_seconds": statistics.median(periods) if periods else None,
-        "largest_gap_seconds": max(
-            ((b - a).total_seconds() for a, b in zip(times, times[1:])), default=0.0
-        ),
+        "success_rate": stored / (stored + missed),
+        "first": times[0].isoformat(),
+        "last": times[-1].isoformat(),
+        "median_cycle_seconds": statistics.median(gaps) if gaps else None,
+        "largest_gap_seconds": max(gaps, default=0.0),
     }
 
 

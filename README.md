@@ -160,7 +160,7 @@ Measured 2026-12-23.
 |---|---|---|
 | Poll success rate on the deployment | 100% (1,074 of 1,074 polls) from 07:58:13 to 08:34:51 UTC, a 37 minute window | `python -m scripts.poll_success https://orderbook-liquidity-monitor.onrender.com` |
 | Stored snapshots on the deployment | 0 on waking at 07:57:46, 1,074 at 08:34:57, while requests kept it awake | `GET /health` |
-| Median time between polls of one book | 12 s (the collector sleeps 10 s between cycles) | same script |
+| Median time between polls of one book | 12 s in that window, before the collector was changed to poll all six books concurrently | same script |
 | pytest | 122 passed, 1 skipped (123 with the Swift check) | `make test` |
 | Node tests | 43 passed | `npm test` |
 | Browser parity tests | 4 passed | `make e2e` |
@@ -173,8 +173,8 @@ These are a short window and one machine. A poll success rate over a long window
 ## Limits
 
 - **History is not kept on the free host.** The service sleeps when idle and its disk is discarded. The keepalive workflow is scheduled every 10 minutes, but its recent runs were hours apart.
-- **No success counter.** The poll success figure above is reconstructed from row order by `scripts/poll_success.py`. The dashboard's poll health panel shows freshness only.
-- **Polling, not streaming.** The API's collector sleeps 10 s and then fetches six books one after another, so a cycle is longer than 10 s.
+- **No success counter.** The poll success figure above is reconstructed from cycle timestamps by `scripts/poll_success.py`. The dashboard's poll health panel shows freshness only.
+- **Polling, not streaming.** All six books are fetched concurrently every 10 s, start to start.
 - **One order size and two exchanges.** Slippage is for $10,000 only.
 - **Partial books.** Binance returns 500 levels per side. When the book ends inside 10 bps, depth is a lower bound and flagged. Coinbase returns its full aggregated book (the live check above shows more than 25,000 ask levels for BTC).
 - **USDT is not USD.** Compare basis points, not prices.

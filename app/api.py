@@ -1,6 +1,7 @@
 """FastAPI service exposing liquidity metrics & single-page HTML dashboard."""
 import asyncio
 import sqlite3
+import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -11,7 +12,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app.collector import SYMBOLS
+from app.collector import SYMBOLS, run_cycle
 from app.exchanges.base import ExchangeError, UnknownSymbolError
 from app.exchanges.binance import BinanceClient
 from app.exchanges.coinbase import CoinbaseClient
@@ -21,7 +22,6 @@ from app.storage import (
     connect,
     count_snapshots,
     fetch_history,
-    insert_snapshot,
     utc_now_iso,
 )
 
@@ -95,35 +95,26 @@ async def _live_metrics(client, exchange: str, symbol: str) -> LiveMetrics:
     return LiveMetrics(exchange=exchange, symbol=symbol, ts_utc=utc_now_iso(), **snapshot)
 
 # ---------- Background Collector & Lifespan ----------
-async def background_collector(app: FastAPI, interval_seconds: int = 10):
-    """Continuously fetches and stores snapshots for all supported exchanges and symbols."""
+async def background_collector(app: FastAPI, interval_seconds: float = 10):
+    """Poll all six books at once, every `interval_seconds`, measured start to start."""
+    delay = interval_seconds
     while True:
-        await asyncio.sleep(interval_seconds)
+        await asyncio.sleep(delay)
+        started = time.monotonic()
         try:
             clients = getattr(app.state, "clients", None)
-            if not clients:
-                continue
-            for symbol in SYMBOLS:
-                for exchange in EXCHANGES:
-                    try:
-                        metrics = await _live_metrics(clients[exchange], exchange, symbol)
-                        conn = connect(DEFAULT_DB_PATH)
-                        try:
-                            insert_snapshot(
-                                conn,
-                                metrics.ts_utc,
-                                exchange,
-                                symbol,
-                                metrics.model_dump()
-                            )
-                        finally:
-                            conn.close()
-                    except Exception as exc:
-                        print(f"[Collector] Error fetching {exchange}/{symbol}: {exc}")
+            if clients:
+                conn = connect(DEFAULT_DB_PATH)
+                try:
+                    await run_cycle(list(clients.values()), conn)
+                finally:
+                    conn.close()
         except asyncio.CancelledError:
             break
         except Exception as exc:
             print(f"[Collector] Loop error: {exc}")
+        delay = max(0.0, interval_seconds - (time.monotonic() - started))
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Shared HTTP client and background collector initialized on startup."""
