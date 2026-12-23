@@ -1,4 +1,4 @@
-"""Polling loop. Run it with:  python -m app.collector --db C:\data\orderbook.db
+r"""Polling loop. Run it with:  python -m app.collector --db C:\data\orderbook.db
 
 Every `interval` seconds: fetch 3 symbols x 2 exchanges concurrently, compute
 metrics, insert one row each. A failure on one book is logged and skipped; it

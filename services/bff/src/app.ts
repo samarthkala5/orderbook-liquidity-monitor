@@ -72,12 +72,10 @@ export function createApp(config: Config): Express {
   }
 
   app.get("/bff/health", async (_req, res) => {
-    let upstream = false;
-    try {
-      upstream = (await fetchUpstream("/health")).ok;
-    } catch {
-      upstream = false;
-    }
+    const upstream = await fetchUpstream("/health").then(
+      (response) => response.ok,
+      () => false,
+    );
     res.status(upstream ? 200 : 503).json({ status: upstream ? "ok" : "degraded", upstream });
   });
 

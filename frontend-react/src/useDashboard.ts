@@ -11,9 +11,9 @@ export interface Dashboard {
   comparisonError?: string;
   history: Record<ExchangeName, Snapshot[]>;
   historyError?: string;
+  historyAt?: number;
   health?: Health;
   healthError?: string;
-  updatedAt?: number;
 }
 
 const empty: Dashboard = { history: { binance: [], coinbase: [] } };
@@ -38,14 +38,14 @@ export function useDashboard(symbol: string): Dashboard {
 
     const refresh = () => {
       void getComparison(symbol, signal).then(
-        (comparison) => patch({ comparison, comparisonError: undefined, updatedAt: Date.now() }),
+        (comparison) => patch({ comparison, comparisonError: undefined }),
         (error) => patch({ comparison: undefined, comparisonError: describe(error) }),
       );
       void Promise.all([
         getHistory("binance", symbol, signal),
         getHistory("coinbase", symbol, signal),
       ]).then(
-        ([binance, coinbase]) => patch({ history: { binance, coinbase }, historyError: undefined }),
+        ([binance, coinbase]) => patch({ history: { binance, coinbase }, historyError: undefined, historyAt: Date.now() }),
         (error) => patch({ historyError: describe(error) }),
       );
       void getHealth(signal).then(

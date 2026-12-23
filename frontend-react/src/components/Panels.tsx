@@ -48,7 +48,8 @@ export function LiveBook({ rows }: { rows: LiveMetrics[] }) {
 }
 
 export function PollHealth({ data }: { data: Dashboard }) {
-  const serverNow = data.comparison ? Date.parse(data.comparison.ts_utc) : Date.now();
+  // Server time when we have it, otherwise the time the rows arrived.
+  const now = data.comparison ? Date.parse(data.comparison.ts_utc) : (data.historyAt ?? 0);
   return (
     <section className="card">
       <h2>Poll health</h2>
@@ -69,7 +70,7 @@ export function PollHealth({ data }: { data: Dashboard }) {
         </thead>
         <tbody>
           {EXCHANGES.map((exchange) => {
-            const health = seriesHealth(data.history[exchange], serverNow);
+            const health = seriesHealth(data.history[exchange], now);
             const state =
               health.ageSeconds === null
                 ? "No data"
