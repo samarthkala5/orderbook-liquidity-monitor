@@ -17,3 +17,9 @@ coverage/
 test-results/
 playwright-report/
 .ruff_cache/
+.build/
+.swiftpm/
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
