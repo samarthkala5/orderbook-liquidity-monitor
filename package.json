@@ -8,12 +8,14 @@
   },
   "workspaces": [
     "packages/shared-types",
-    "services/bff"
+    "services/bff",
+    "frontend-react"
   ],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "e2e": "npm run build && npm run e2e -w @orderbook/frontend-react"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
