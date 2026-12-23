@@ -1,0 +1,53 @@
+ruff 0.17.8, default rules: ruff check .
+analysis/analyze.py:8:1: I001 [*] Import block is un-sorted or un-formatted
+app/api.py:3:8: F401 [*] `os` imported but unused
+app/api.py:45:23: UP045 [*] Use `X | None` for type annotations
+app/api.py:46:24: UP045 [*] Use `X | None` for type annotations
+app/api.py:78:25: UP045 [*] Use `X | None` for type annotations
+app/api.py:122:28: BLE001 Do not catch blind exception: `Exception`
+app/api.py:126:16: BLE001 Do not catch blind exception: `Exception`
+app/api.py:170:45: B008 Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app/api.py:178:68: B008 Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app/api.py:188:32: B008 Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app/api.py:191:27: UP017 [*] Use `datetime.UTC` alias
+app/api.py:195:48: B008 Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app/collector.py:1:63: W605 [*] Invalid escape sequence: `\d`
+app/collector.py:1:68: W605 [*] Invalid escape sequence: `\o`
+app/collector.py:7:1: I001 [*] Import block is un-sorted or un-formatted
+app/exchanges/base.py:27:13: UP045 [*] Use `X | None` for type annotations
+app/exchanges/base.py:28:14: UP045 [*] Use `X | None` for type annotations
+app/exchanges/base.py:91:17: UP045 [*] Use `X | None` for type annotations
+app/exchanges/base.py:106:18: C408 Unnecessary `dict()` call (rewrite as a literal)
+app/exchanges/binance.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app/exchanges/binance.py:6:8: F811 [*] Redefinition of unused `os` from line 1: `os` redefined here
+app/metrics.py:131:54: UP045 [*] Use `X | None` for type annotations
+app/models.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app/models.py:2:1: UP035 `typing.List` is deprecated, use `list` instead
+app/models.py:2:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+app/models.py:8:11: UP006 [*] Use `list` instead of `List` for type annotation
+app/models.py:8:16: UP006 [*] Use `tuple` instead of `Tuple` for type annotation
+app/models.py:9:11: UP006 [*] Use `list` instead of `List` for type annotation
+app/models.py:9:16: UP006 [*] Use `tuple` instead of `Tuple` for type annotation
+app/storage.py:58:25: UP017 [*] Use `datetime.UTC` alias
+scripts/live_check.py:16:24: BLE001 Do not catch blind exception: `Exception`
+tests/test_api.py:30:26: UP017 [*] Use `datetime.UTC` alias
+tests/test_api.py:179:1: I001 [*] Import block is un-sorted or un-formatted
+tests/test_api.py:179:32: F811 [*] Redefinition of unused `TestClient` from line 5: `TestClient` redefined here
+tests/test_api.py:180:21: F811 [*] Redefinition of unused `app` from line 7: `app` redefined here
+tests/test_exchanges.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+tests/test_exchanges.py:5:19: F401 [*] `httpx.Response` imported but unused
+tests/test_smoke.py:3:12: F401 [*] `app.exchanges` imported but unused
+Found 38 errors.
+[*] 28 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).
+
+ruff 0.17.8, pycodestyle/pyflakes set: ruff check . --select E4,E7,E9,F
+app/api.py:3:8: F401 [*] `os` imported but unused
+app/exchanges/binance.py:6:8: F811 [*] Redefinition of unused `os` from line 1: `os` redefined here
+tests/test_api.py:179:1: E402 Module level import not at top of file
+tests/test_api.py:179:32: F811 [*] Redefinition of unused `TestClient` from line 5: `TestClient` redefined here
+tests/test_api.py:180:1: E402 Module level import not at top of file
+tests/test_api.py:180:21: F811 [*] Redefinition of unused `app` from line 7: `app` redefined here
+tests/test_exchanges.py:5:19: F401 [*] `httpx.Response` imported but unused
+tests/test_smoke.py:3:12: F401 [*] `app.exchanges` imported but unused
+Found 8 errors.
+[*] 6 fixable with `--fix`.
