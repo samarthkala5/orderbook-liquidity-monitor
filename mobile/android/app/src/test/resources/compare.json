@@ -1,0 +1,41 @@
+{
+    "symbol": "SOL",
+    "ts_utc": "2026-12-23T08:12:03+00:00",
+    "note": "Binance quotes in USDT and Coinbase in USD, which are not identical. Compare spread (bps), depth and slippage, not raw prices.",
+    "exchanges": [
+        {
+            "best_bid": 149.9985,
+            "best_ask": 150.0015,
+            "mid": 150.0,
+            "spread_bps": 0.19999999999906018,
+            "depth_bid_10bps": 129334.81000000003,
+            "depth_ask_10bps": 120060.39999999997,
+            "imbalance_10bps": 0.037187602761095784,
+            "slip_buy_10k_bps": 0.4599797608894581,
+            "slip_sell_10k_bps": 0.46002024088807053,
+            "bid_reach_bps": 39.90000000000009,
+            "ask_reach_bps": 39.90000000000009,
+            "depth_is_lower_bound": false,
+            "exchange": "binance",
+            "symbol": "SOL",
+            "ts_utc": "2026-12-23T08:12:03+00:00"
+        },
+        {
+            "best_bid": 149.994,
+            "best_ask": 150.006,
+            "mid": 150.0,
+            "spread_bps": 0.8000000000000302,
+            "depth_bid_10bps": 5.999500000000001,
+            "depth_ask_10bps": 6.000500000000001,
+            "imbalance_10bps": -8.333333333328713e-05,
+            "slip_buy_10k_bps": null,
+            "slip_sell_10k_bps": null,
+            "bid_reach_bps": 1.2000000000000455,
+            "ask_reach_bps": 1.2000000000000455,
+            "depth_is_lower_bound": true,
+            "exchange": "coinbase",
+            "symbol": "SOL",
+            "ts_utc": "2026-12-23T08:12:03+00:00"
+        }
+    ]
+}

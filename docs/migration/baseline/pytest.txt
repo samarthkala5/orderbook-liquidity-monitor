@@ -1,0 +1,110 @@
+<repo>/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform: macOS arm64, Python 3.13.11
+rootdir: <repo>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 89 items
+
+tests/test_api.py::test_health_on_empty_database PASSED                  [  1%]
+tests/test_api.py::test_health_counts_stored_rows PASSED                 [  2%]
+tests/test_api.py::test_symbols PASSED                                   [  3%]
+tests/test_api.py::test_live_metrics_success PASSED                      [  4%]
+tests/test_api.py::test_live_metrics_accepts_lowercase_input PASSED      [  5%]
+tests/test_api.py::test_thin_book_returns_null_slippage PASSED           [  6%]
+tests/test_api.py::test_unknown_exchange_or_symbol_is_404[/metrics/binance/DOGE] PASSED [  7%]
+tests/test_api.py::test_unknown_exchange_or_symbol_is_404[/metrics/kraken/BTC] PASSED [  8%]
+tests/test_api.py::test_unknown_exchange_or_symbol_is_404[/history/binance/DOGE] PASSED [ 10%]
+tests/test_api.py::test_unknown_exchange_or_symbol_is_404[/history/kraken/BTC] PASSED [ 11%]
+tests/test_api.py::test_unknown_exchange_or_symbol_is_404[/compare/DOGE] PASSED [ 12%]
+tests/test_api.py::test_upstream_failure_is_502 PASSED                   [ 13%]
+tests/test_api.py::test_invalid_book_from_upstream_is_502 PASSED         [ 14%]
+tests/test_api.py::test_history_is_newest_first_and_respects_minutes PASSED [ 15%]
+tests/test_api.py::test_history_respects_limit PASSED                    [ 16%]
+tests/test_api.py::test_history_only_returns_the_requested_pair PASSED   [ 17%]
+tests/test_api.py::test_history_validates_query_params[params0] PASSED   [ 19%]
+tests/test_api.py::test_history_validates_query_params[params1] PASSED   [ 20%]
+tests/test_api.py::test_history_validates_query_params[params2] PASSED   [ 21%]
+tests/test_api.py::test_history_validates_query_params[params3] PASSED   [ 22%]
+tests/test_api.py::test_history_validates_query_params[params4] PASSED   [ 23%]
+tests/test_api.py::test_compare_returns_both_exchanges_with_note PASSED  [ 24%]
+tests/test_api.py::test_compare_is_502_if_one_exchange_fails PASSED      [ 25%]
+tests/test_api.py::test_exactly_five_routes_are_documented PASSED        [ 26%]
+tests/test_api.py::test_root_returns_dashboard_html PASSED               [ 28%]
+tests/test_api.py::test_openapi_schema_has_exactly_five_endpoints PASSED [ 29%]
+tests/test_collector.py::test_collect_one_stores_a_row PASSED            [ 30%]
+tests/test_collector.py::test_cycle_stores_every_exchange_symbol_pair PASSED [ 31%]
+tests/test_collector.py::test_one_exchange_failing_does_not_stop_the_other PASSED [ 32%]
+tests/test_collector.py::test_unexpected_bug_is_survived_not_raised PASSED [ 33%]
+tests/test_collector.py::test_invalid_book_is_skipped PASSED             [ 34%]
+tests/test_collector.py::test_thin_book_still_stores_a_row_with_null_slippage PASSED [ 35%]
+tests/test_collector.py::test_run_forever_stops_after_max_cycles PASSED  [ 37%]
+tests/test_collector.py::test_exchange_error_base_class_is_also_survived PASSED [ 38%]
+tests/test_exchange_resilience.py::test_5xx_is_retried_then_succeeds[binance_btc] PASSED [ 39%]
+tests/test_exchange_resilience.py::test_5xx_is_retried_then_succeeds[coinbase_btc] PASSED [ 40%]
+tests/test_exchange_resilience.py::test_4xx_is_never_retried[binance_btc] PASSED [ 41%]
+tests/test_exchange_resilience.py::test_4xx_is_never_retried[coinbase_btc] PASSED [ 42%]
+tests/test_exchange_resilience.py::test_timeout_uses_all_attempts_then_raises[binance_btc] PASSED [ 43%]
+tests/test_exchange_resilience.py::test_timeout_uses_all_attempts_then_raises[coinbase_btc] PASSED [ 44%]
+tests/test_exchange_resilience.py::test_non_json_body_raises_exchange_error[binance_btc] PASSED [ 46%]
+tests/test_exchange_resilience.py::test_non_json_body_raises_exchange_error[coinbase_btc] PASSED [ 47%]
+tests/test_exchange_resilience.py::test_missing_keys_raise_exchange_error[binance_btc] PASSED [ 48%]
+tests/test_exchange_resilience.py::test_missing_keys_raise_exchange_error[coinbase_btc] PASSED [ 49%]
+tests/test_exchange_resilience.py::test_levels_sorted_even_if_exchange_order_is_wrong[binance_btc] PASSED [ 50%]
+tests/test_exchange_resilience.py::test_levels_sorted_even_if_exchange_order_is_wrong[coinbase_btc] PASSED [ 51%]
+tests/test_exchange_resilience.py::test_binance_400_means_unknown_symbol_and_sends_limit_500 PASSED [ 52%]
+tests/test_exchange_resilience.py::test_coinbase_404_means_unknown_symbol PASSED [ 53%]
+tests/test_exchange_resilience.py::test_unsupported_symbol_fails_before_any_network_call[BinanceClient] PASSED [ 55%]
+tests/test_exchange_resilience.py::test_unsupported_symbol_fails_before_any_network_call[CoinbaseClient] PASSED [ 56%]
+tests/test_exchanges.py::test_binance_fetch_success PASSED               [ 57%]
+tests/test_exchanges.py::test_coinbase_fetch_success PASSED              [ 58%]
+tests/test_exchanges.py::test_unknown_symbol_raises PASSED               [ 59%]
+tests/test_exchanges.py::test_binance_timeout_raises PASSED              [ 60%]
+tests/test_metrics.py::test_mid_price PASSED                             [ 61%]
+tests/test_metrics.py::test_spread_bps PASSED                            [ 62%]
+tests/test_metrics.py::test_depth_within_10_bps_is_zero_for_wide_book PASSED [ 64%]
+tests/test_metrics.py::test_depth_within_50_bps PASSED                   [ 65%]
+tests/test_metrics.py::test_depth_boundary_level_is_included PASSED      [ 66%]
+tests/test_metrics.py::test_imbalance_within_50_bps PASSED               [ 67%]
+tests/test_metrics.py::test_imbalance_is_zero_when_no_depth_on_either_side PASSED [ 68%]
+tests/test_metrics.py::test_buy_slippage_fills_at_first_level PASSED     [ 69%]
+tests/test_metrics.py::test_buy_slippage_spills_into_second_level PASSED [ 70%]
+tests/test_metrics.py::test_sell_slippage_spills_into_second_level PASSED [ 71%]
+tests/test_metrics.py::test_order_exactly_equal_to_first_level_fills PASSED [ 73%]
+tests/test_metrics.py::test_insufficient_liquidity_raises PASSED         [ 74%]
+tests/test_metrics.py::test_unsorted_input_gives_same_answers_and_is_not_modified PASSED [ 75%]
+tests/test_metrics.py::test_invalid_books_raise[empty_bids] PASSED       [ 76%]
+tests/test_metrics.py::test_invalid_books_raise[empty_asks] PASSED       [ 77%]
+tests/test_metrics.py::test_invalid_books_raise[crossed] PASSED          [ 78%]
+tests/test_metrics.py::test_invalid_books_raise[locked] PASSED           [ 79%]
+tests/test_metrics.py::test_single_level_each_side PASSED                [ 80%]
+tests/test_metrics.py::test_bad_slippage_arguments_raise_value_error[hold-100] PASSED [ 82%]
+tests/test_metrics.py::test_bad_slippage_arguments_raise_value_error[buy-0] PASSED [ 83%]
+tests/test_metrics.py::test_bad_slippage_arguments_raise_value_error[sell--5] PASSED [ 84%]
+tests/test_metrics.py::test_book_reach_bps PASSED                        [ 85%]
+tests/test_metrics.py::test_depth_is_lower_bound_when_book_ends_inside_window PASSED [ 86%]
+tests/test_metrics.py::test_compute_snapshot_on_a_deep_book PASSED       [ 87%]
+tests/test_metrics.py::test_compute_snapshot_gives_none_slippage_when_book_is_too_thin PASSED [ 88%]
+tests/test_metrics.py::test_compute_snapshot_rejects_invalid_book PASSED [ 89%]
+tests/test_smoke.py::test_app_packages_importable PASSED                 [ 91%]
+tests/test_storage.py::test_insert_and_read_back_round_trip PASSED       [ 92%]
+tests/test_storage.py::test_none_slippage_is_stored_as_null PASSED       [ 93%]
+tests/test_storage.py::test_metric_columns_match_table_columns PASSED    [ 94%]
+tests/test_storage.py::test_count_and_distinct_symbols PASSED            [ 95%]
+tests/test_storage.py::test_history_filters_orders_newest_first_and_limits PASSED [ 96%]
+tests/test_storage.py::test_history_is_empty_for_unknown_pair PASSED     [ 97%]
+tests/test_storage.py::test_data_survives_closing_and_reopening_a_file PASSED [ 98%]
+tests/test_storage.py::test_failed_insert_leaves_no_partial_row PASSED   [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  <repo>/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 89 passed, 1 warning in 0.41s =========================

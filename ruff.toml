@@ -1,0 +1,6 @@
+target-version = "py312"
+exclude = [".venv", "node_modules", "mobile"]
+
+[lint]
+# pycodestyle errors and pyflakes. Set explicitly so a ruff upgrade does not change the rules.
+select = ["E4", "E7", "E9", "F", "W605"]

@@ -176,9 +176,6 @@ def test_exactly_five_routes_are_documented():
         "/history/{exchange}/{symbol}",
         "/compare/{symbol}",
     }
-from fastapi.testclient import TestClient
-from app.api import app
-
 client = TestClient(app)
 
 def test_root_returns_dashboard_html():

@@ -1,0 +1,30 @@
+{
+  "binance": {
+    "best_bid": 100.0,
+    "best_ask": 100.5,
+    "mid": 100.25,
+    "spread_bps": 49.87531172069826,
+    "depth_bid_10bps": 0.0,
+    "depth_ask_10bps": 0.0,
+    "imbalance_10bps": 0.0,
+    "slip_buy_10k_bps": null,
+    "slip_sell_10k_bps": null,
+    "bid_reach_bps": 74.81296758104737,
+    "ask_reach_bps": 74.81296758104737,
+    "depth_is_lower_bound": false
+  },
+  "coinbase": {
+    "best_bid": 100.0,
+    "best_ask": 100.5,
+    "mid": 100.25,
+    "spread_bps": 49.87531172069826,
+    "depth_bid_10bps": 0.0,
+    "depth_ask_10bps": 0.0,
+    "imbalance_10bps": 0.0,
+    "slip_buy_10k_bps": null,
+    "slip_sell_10k_bps": null,
+    "bid_reach_bps": 74.81296758104737,
+    "ask_reach_bps": 74.81296758104737,
+    "depth_is_lower_bound": false
+  }
+}

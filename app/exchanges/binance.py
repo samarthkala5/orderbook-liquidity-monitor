@@ -1,10 +1,9 @@
 import os
+import re
 import time
 
 from app.exchanges.base import BaseExchangeClient, UnknownSymbolError, parse_book
 from app.models import OrderBook
-import os
-import re
 
 def sanitize_url(raw_url: str) -> str:
     """Extract a clean base URL from raw environment strings or markdown links."""

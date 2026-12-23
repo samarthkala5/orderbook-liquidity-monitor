@@ -1,6 +1,5 @@
 """FastAPI service exposing liquidity metrics & single-page HTML dashboard."""
 import asyncio
-import os
 import sqlite3
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone

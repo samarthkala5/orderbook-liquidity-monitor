@@ -2,7 +2,7 @@ import json
 import pathlib
 import pytest
 import respx
-from httpx import Response, TimeoutException
+from httpx import TimeoutException
 
 from app.exchanges.base import ExchangeTimeout, UnknownSymbolError
 from app.exchanges.binance import BinanceClient
