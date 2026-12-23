@@ -24,6 +24,8 @@ It is not a trading tool. It places no orders and holds no exchange keys.
 
 ## Comparable products
 
+Common to the commercial products below, unless a row says otherwise: the input is a choice of exchange and symbol, the output is data or charts, and processing happens in the vendor's cloud, so they are not local-first. Their source is closed. Desktop and mobile availability was only checked where a row mentions it.
+
 ### Commercial data vendors
 
 | Product | Target user | Core features and data | Price seen | Delivery | Limits / what to learn / what not to copy | Checked |

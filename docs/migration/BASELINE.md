@@ -80,7 +80,7 @@ Metric output for the two test fixtures, produced by the Python core directly, i
 | Claim | Where it appears | Status at baseline |
 |---|---|---|
 | 85+ pytest tests | project summary | Measured: 89 |
-| Poll success rate 99.8% | PRD section 4 | Not reproducible from the repo. No log, database or counter is committed. See `METRICS.md` for a later measurement. |
+| Poll success rate 99.8% | PRD section 4 | Not reproducible from the repo. No log, database or counter is committed. See `REPORT.md` for a later measurement. |
 | 1,000+ snapshots | PRD section 4 | Not reproducible from the repo. The deployment reported 0 snapshots on first request at 2026-12-23T07:57:46Z. |
 | Polls every 10 s | PRD | The API's collector sleeps 10 s and then fetches 6 books one after another, so the real period is longer than 10 s. The standalone collector polls concurrently, start to start. |
 

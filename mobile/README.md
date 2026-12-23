@@ -36,4 +36,6 @@ To reach a server on your computer from an emulator, use `http://10.0.2.2:8000/`
 
 ## Build status
 
-The required CI does not need Xcode or the Android SDK. `.github/workflows/mobile.yml` is an optional check that does not block anything; see the migration report for what it last showed. No build of either client has been run on a phone or simulator.
+The required CI does not need Xcode or the Android SDK. `.github/workflows/mobile.yml` is an optional check that does not block anything. On 2026-12-23 ([run](https://github.com/samarthkala5/orderbook-liquidity-monitor/actions/runs/51284580217)) it built the Swift package for macOS and for the iOS simulator, ran the Android unit test and built the debug APK.
+
+Neither client has been run on a phone, simulator or emulator. Locally, only the Swift package was compiled (command line tools, macOS), and `orderbook-check` was run against the parity fixture server. No Android tool was run locally.
