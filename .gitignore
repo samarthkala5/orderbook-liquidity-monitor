@@ -11,3 +11,9 @@ htmlcov/
 .idea/
 *.log
 orderbook_analysis.db
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.ruff_cache/

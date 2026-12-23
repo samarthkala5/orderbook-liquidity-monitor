@@ -13,3 +13,7 @@ tests
 scripts
 AI_LOG.md
 README.md
+node_modules
+**/node_modules
+**/dist
+mobile
